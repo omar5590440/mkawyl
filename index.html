@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مقاول مساجد - نظام إدارة المشتريات</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- الرأسية -->
+    <header class="islamic-pattern" id="home">
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <i class="fas fa-mosque"></i>
+                    <span>مقاول مساجد</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home" class="active">الرئيسية</a></li>
+                    <li><a href="#purchase-section">تسجيل المشتريات</a></li>
+                    <li><a href="#records-section">الكشوفات المسجلة</a></li>
+                    <li><a href="#services-section">الخدمات</a></li>
+                    <li><a href="#contact-section">اتصل بنا</a></li>
+                    <li><a href="#settings-section">الإعدادات</a></li>
+                    <li><a href="#manage-products-section">إدارة المنتجات</a></li>
+                </ul>
+            </nav>
+            
+            <div class="hero">
+                <h1>نظام إدارة مشتريات مقاول المساجد</h1>
+                <p>سجل مشترياتك وقم بطباعة كشوفات بشكل منظم واحترافي</p>
+                <a href="#" class="btn">ابدأ الآن</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="container">
+        <section class="content-section" id="purchase-section">
+            <div class="section-header">
+                <h2>تسجيل المشتريات الجديدة</h2>
+            </div>
+            
+            <form class="purchase-form">
+                <div class="form-group">
+                    <label for="productName">اسم المنتج</label>
+                    <input type="text" class="form-control" id="productName" list="productSuggestions" autocomplete="off" placeholder="اكتب اسم المنتج...">
+                    <datalist id="productSuggestions"></datalist>
+                </div>
+                
+                <div class="form-group">
+                    <label for="quantity">الكمية</label>
+                    <input type="number" class="form-control" id="quantity" min="1">
+                </div>
+                
+                <div class="form-group">
+                    <label for="price">السعر للوحدة (جنيه)</label>
+                    <input type="number" class="form-control" id="price" min="0" step="0.01">
+                </div>
+                
+                <div class="form-group">
+                    <label for="date">التاريخ</label>
+                    <input type="date" class="form-control" id="date">
+                </div>
+                
+                <div class="form-group">
+                    <label for="note">ملاحظات</label>
+                    <input type="text" class="form-control" id="note" placeholder="أدخل ملاحظات (اختياري)">
+                </div>
+                
+                <button type="button" class="btn" id="addItem">
+                    <i class="fas fa-plus"></i> تسجيل
+                </button>
+            </form>
+            
+            <h3>قائمة المشتريات</h3>
+            <div class="search-bar" style="margin-bottom:10px;">
+                <input type="text" id="searchInput" class="form-control" placeholder="ابحث باسم المنتج أو التاريخ..." style="max-width:300px;">
+            </div>
+            <table class="purchases-table">
+                <thead>
+                    <tr>
+                        <th>اسم المنتج</th>
+                        <th>الكمية</th>
+                        <th>السعر</th>
+                        <th>المجموع</th>
+                        <th>التاريخ</th>
+                        <th>ملاحظات</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody id="purchasesList">
+                    <!-- سيتم ملء هذا القسم عبر JavaScript -->
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td style="font-weight:bold;">الإجمالي</td>
+                        <td id="totalQuantity"></td>
+                        <td></td>
+                        <td id="totalAmount"></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                </tfoot>
+            </table>
+            
+            <div class="action-buttons">
+                <button class="btn" id="printBtn">
+                    <i class="fas fa-print"></i> طباعة الكشف
+                </button>
+                <button class="btn" id="saveBtn">
+                    <i class="fas fa-save"></i> حفظ البيانات
+                </button>
+                <button class="btn" id="exportExcelBtn">
+                    <i class="fas fa-file-excel"></i> تصدير Excel
+                </button>
+                <button class="btn" id="clearBtn">
+                    <i class="fas fa-trash"></i> مسح الكل
+                </button>
+            </div>
+            <div id="notification" style="display:none;position:fixed;top:20px;right:20px;z-index:9999;padding:12px 24px;background:#0d8b4e;color:#fff;border-radius:6px;font-size:16px;box-shadow:0 2px 8px #0002;"></div>
+        </section>
+        <section id="records-section" style="margin-top:60px;">
+            <h2>الكشوفات المسجلة</h2>
+            <p>هنا يمكنك عرض الكشوفات المسجلة (تطوير لاحق).</p>
+        </section>
+        <section id="services-section" style="margin-top:60px;">
+            <h2>الخدمات</h2>
+            <p>هنا يمكنك عرض الخدمات المقدمة (تطوير لاحق).</p>
+        </section>
+        <section id="contact-section" style="margin-top:60px;">
+            <h2>اتصل بنا</h2>
+            <p>للتواصل: 01005590440 - omaree954@gmail.com</p>
+        </section>
+        <div style="margin: 10px 0; text-align:left;">
+            <button id="toggleDarkMode" class="btn" style="font-size:14px;">تبديل الوضع الليلي</button>
+        </div>
+        <section id="manage-products-section" style="margin-top:60px;">
+            <h2>إدارة المنتجات المقترحة</h2>
+            <form id="addProductForm" style="margin-bottom:10px;">
+                <input type="text" id="newProductName" class="form-control" placeholder="اسم المنتج الجديد" style="max-width:200px;display:inline-block;">
+                <button type="submit" class="btn">إضافة</button>
+            </form>
+            <ul id="productsList" style="list-style:none;padding:0;"></ul>
+        </section>
+        <section id="settings-section" style="margin-top:60px;">
+            <h2>الإعدادات</h2>
+            <form id="settingsForm">
+                <div class="form-group">
+                    <label for="companyName">اسم الشركة/المقاول</label>
+                    <input type="text" id="companyName" class="form-control" placeholder="اسم الشركة" style="max-width:300px;">
+                </div>
+                <div class="form-group">
+                    <label for="contactInfo">بيانات التواصل</label>
+                    <input type="text" id="contactInfo" class="form-control" placeholder="مثال: 0100xxxxxxx - example@email.com" style="max-width:300px;">
+                </div>
+                <button type="submit" class="btn">حفظ الإعدادات</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- التذييل -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>عن النظام</h3>
+                    <p>نظام متكامل لإدارة مشتريات مقاولي بناء المساجد، يمكنك من تسجيل المشتريات وطباعة كشوفات بشكل منظم.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>اتصل بنا</h3>
+                    <p><i class="fas fa-phone"></i> 01005590440</p>
+                    <p><i class="fas fa-envelope"></i> omaree954@gmail.com </p>
+                    <p><i class="fas fa-map-marker-alt"></i> مصر - البحيرة - طريق ابوالمطامير الصحراوي بجوار بنزينة توتال </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>الروابط السريعة</h3>
+                    <ul>
+                        <li><a href="#">الرئيسية</a></li>
+                        <li><a href="#">تسجيل المشتريات</a></li>
+                        <li><a href="#">الكشوفات المسجلة</a></li>
+                        <li><a href="#">الخدمات</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025  نظام إدارة مشتريات مقاول المساجد. جميع الحقوق محفوظة.لدي المبرمج عمر الشافعي</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
